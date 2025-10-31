@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paste at {{ paste_id }} - PasteClone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dracula: {
+              bg: '#282a36',
+              surface: '#44475a',
+              text: '#f8f8f2',
+              comment: '#6272a4',
+              pink: '#ff79c6',
+              purple: '#bd93f9',
+              cyan: '#8be9fd',
+              green: '#50fa7b',
+              yellow: '#f1fa8c'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-dracula-bg text-dracula-text flex justify-center py-10 font-mono">
+
+  <div class="bg-dracula-surface border-4 border-dracula-purple w-full max-w-3xl p-6 rounded-md space-y-6">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center bg-dracula-bg border-2 border-dracula-purple px-4 py-2 rounded">
+      <div class="text-dracula-pink font-bold text-lg">PasteClone</div>
+      <a href="/" class="text-dracula-cyan hover:underline font-medium">Create New</a>
+    </nav>
+
+    <!-- Paste Info -->
+    <div class="space-y-3">
+      <h1 class="text-2xl font-bold text-dracula-green">Title: {{ title }}</h1>
+      <div class="bg-dracula-bg border-2 border-dracula-purple rounded p-4 overflow-x-auto">
+        <pre class="whitespace-pre-wrap text-dracula-text">{{ content }}</pre>
+      </div>
+    </div>
+
+    <!-- Metadata (optional if available) -->
+    <div class="bg-dracula-bg border-2 border-dracula-purple rounded p-3 text-sm text-dracula-comment flex justify-between">
+      <span>ID: {{ paste_id }}</span>
+      <span>Created: {{ created_at or 'Unknown' }}</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end space-x-3">
+      <button 
+        onclick="navigator.clipboard.writeText(`{{ content }}`)" 
+        class="bg-dracula-purple text-dracula-text px-4 py-1 rounded hover:bg-dracula-pink transition-none outline-none"
+      >
+        Copy
+      </button>
+
+      <a 
+        href="/" 
+        class="bg-dracula-green text-dracula-bg px-4 py-1 rounded hover:bg-dracula-yellow hover:text-dracula-bg transition-none outline-none"
+      >
+        New Paste
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

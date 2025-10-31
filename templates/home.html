@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pastebin Clone - Dracula Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dracula: {
+              bg: '#282a36',
+              surface: '#44475a',
+              text: '#f8f8f2',
+              comment: '#6272a4',
+              pink: '#ff79c6',
+              purple: '#bd93f9',
+              cyan: '#8be9fd',
+              green: '#50fa7b',
+              yellow: '#f1fa8c'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dracula-bg text-dracula-text flex justify-center py-10 font-mono">
+
+  <div class="bg-dracula-surface border-4 border-dracula-purple w-full max-w-3xl p-6 rounded-md space-y-4">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center bg-dracula-bg border-2 border-dracula-purple px-4 py-2 rounded">
+      <div class="text-dracula-pink font-bold text-lg">PasteClone</div>
+      <a href="#" class="text-dracula-cyan hover:underline font-medium">My Pastes</a>
+    </nav>
+
+    <form method="post" class="space-y-4">
+      
+      <!-- Title -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <input 
+          name="title"
+          type="text" 
+          placeholder="Enter title..." 
+          class="w-full bg-dracula-bg text-dracula-text placeholder-dracula-comment outline-none"
+          required
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <textarea 
+          name="content"
+          placeholder="Paste your content here..."
+          class="w-full h-64 bg-dracula-bg text-dracula-text resize-none placeholder-dracula-comment outline-none"
+          required
+        ></textarea>
+      </div>
+
+      <!-- Expiry -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <label class="block text-dracula-green font-medium mb-1">Expiry</label>
+        <select 
+          name="expiry"
+          class="w-full bg-dracula-bg text-dracula-text border-none rounded outline-none"
+          required
+        >
+          <option value="never">Never</option>
+          <option value="3h">3 Hours</option>
+          <option value="24h" selected>24 Hours</option>
+          <option value="1w">1 Week</option>
+          <option value="1m">1 Month</option>
+        </select>
+      </div>
+
+      <!-- Password Protection -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <label class="inline-flex items-center space-x-2 text-dracula-pink font-medium">
+          <input 
+            type="checkbox" 
+            name="is_password_protected" 
+            id="is_password_protected"
+            class="accent-dracula-purple outline-none"
+          />
+          <span>Protect with password</span>
+        </label>
+
+        <div id="password_field" class="mt-2 hidden">
+          <input 
+            name="password"
+            type="password"
+            placeholder="Enter password..."
+            class="w-full bg-dracula-bg text-dracula-text placeholder-dracula-comment border-none outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Language -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <label class="block text-dracula-green font-medium mb-1">Language</label>
+        <select 
+          name="language" 
+          class="w-full bg-dracula-bg text-dracula-text border-none rounded outline-none"
+        >
+          <option value="">Plain Text</option>
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="json">JSON</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+        </select>
+      </div>
+
+      <!-- Burn After Read -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-3 rounded">
+        <label class="inline-flex items-center space-x-2 text-dracula-yellow font-medium">
+          <input 
+            type="checkbox" 
+            name="burn_after_read" 
+            class="accent-dracula-purple outline-none"
+          />
+          <span>Burn after reading (delete after first view)</span>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <div class="bg-dracula-bg border-2 border-dracula-purple p-4 flex justify-between items-center rounded">
+        <button 
+          type="submit" 
+          class="bg-dracula-purple text-dracula-text px-4 py-1 rounded hover:bg-dracula-pink transition-none outline-none"
+        >
+          Create Paste
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <script>
+    // Toggle password field visibility
+    const checkbox = document.getElementById('is_password_protected');
+    const passwordField = document.getElementById('password_field');
+    checkbox.addEventListener('change', () => {
+      passwordField.classList.toggle('hidden', !checkbox.checked);
+    });
+  </script>
+
+</body>
+</html>
